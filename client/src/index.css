@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-primary: #070a13;
+  --bg-secondary: rgba(13, 19, 34, 0.6);
+  --bg-panel: rgba(20, 26, 46, 0.5);
+  --border-glow: rgba(6, 182, 212, 0.25);
+  --border-neon: #06b6d4;
+  --border-light: rgba(255, 255, 255, 0.08);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-cyan: #06b6d4;
+  --accent-indigo: #3b82f6;
+  --neon-shadow-cyan: 0 8px 32px rgba(6, 182, 212, 0.2);
+  --neon-shadow-indigo: 0 8px 32px rgba(59, 130, 246, 0.2);
+  --glass-blur: blur(16px);
+}
+
+:root[data-theme='dark'] {
+  --bg-primary: #070a13;
+  --bg-secondary: rgba(13, 19, 34, 0.6);
+  --bg-panel: rgba(20, 26, 46, 0.5);
+  --border-glow: rgba(6, 182, 212, 0.25);
+  --border-neon: #06b6d4;
+  --border-light: rgba(255, 255, 255, 0.08);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-cyan: #06b6d4;
+  --accent-indigo: #3b82f6;
+  --neon-shadow-cyan: 0 8px 32px rgba(6, 182, 212, 0.2);
+  --neon-shadow-indigo: 0 8px 32px rgba(59, 130, 246, 0.2);
+  --glass-blur: blur(16px);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background-image: radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 32%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Poppins', 'Inter', sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.2 !important;
+  font-size: clamp(1.6rem, 2vw, 2.5rem) !important;
+  background: linear-gradient(135deg, #22d3ee 0%, #60a5fa 45%, #a78bfa 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Base custom animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.3);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
