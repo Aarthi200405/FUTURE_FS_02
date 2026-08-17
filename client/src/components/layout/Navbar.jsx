@@ -1,12 +1,15 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { FaBell, FaUserCircle, FaSearch, FaMoon, FaSun } from "react-icons/fa";
 import { AuthContext } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
 import "../../styles/Navbar.css";
+import TodaysUpdateModal from "../TodaysUpdateModal";
+import { FaStar } from "react-icons/fa";
 
 function Navbar({ searchQuery, setSearchQuery }) {
   const { user } = useContext(AuthContext);
   const { theme, toggleTheme } = useTheme();
+  const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
 
   return (
     <nav className="navbar" style={{
@@ -55,7 +58,38 @@ function Navbar({ searchQuery, setSearchQuery }) {
           </div>
         )}
 
-        <div className="navbar-right" style={{ color: "var(--text-muted)" }}>
+        <div className="navbar-right" style={{ color: "var(--text-muted)", display: "flex", alignItems: "center", gap: "14px" }}>
+          <button
+            onClick={() => setIsUpdateModalOpen(true)}
+            style={{
+              background: "linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%)",
+              color: "#a855f7",
+              padding: "8px 16px",
+              borderRadius: "999px",
+              fontSize: "12px",
+              fontWeight: "700",
+              cursor: "pointer",
+              border: "1px solid rgba(168, 85, 247, 0.3)",
+              display: "flex",
+              alignItems: "center",
+              gap: "6px",
+              textTransform: "uppercase",
+              letterSpacing: "0.05em",
+              transition: "all 0.2s"
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(236, 72, 153, 0.25) 100%)";
+              e.currentTarget.style.transform = "translateY(-1px)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%)";
+              e.currentTarget.style.transform = "none";
+            }}
+          >
+            <FaStar size={14} />
+            Today's Update
+          </button>
+          
           <button
             onClick={toggleTheme}
             style={{
@@ -103,6 +137,11 @@ function Navbar({ searchQuery, setSearchQuery }) {
           </div>
         </div>
       </div>
+      
+      <TodaysUpdateModal 
+        isOpen={isUpdateModalOpen} 
+        onClose={() => setIsUpdateModalOpen(false)} 
+      />
     </nav>
   );
 }

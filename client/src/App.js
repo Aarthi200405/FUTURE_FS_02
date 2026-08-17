@@ -47,7 +47,8 @@ function AppLayout() {
         <Sidebar onLogout={logout} />
         <main className="dashboard-content" style={{ flex: 1, padding: "30px" }}>
           <Routes>
-            <Route path="/" element={<Dashboard leads={leads} refreshLeads={fetchLeads} />} />
+            <Route path="/dashboard" element={<Dashboard leads={leads} refreshLeads={fetchLeads} />} />
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="/leads" element={<Leads leads={leads} searchQuery={searchQuery} refreshLeads={fetchLeads} />} />
             <Route path="/leads/add" element={<AddLead onSuccess={fetchLeads} />} />
             <Route path="/leads/edit/:id" element={<EditLead onSuccess={fetchLeads} />} />
@@ -81,7 +82,7 @@ function HomeRoute() {
   const { user } = useContext(AuthContext);
 
   if (user) {
-    return <Navigate to="/leads" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return <LandingPage />;
@@ -91,7 +92,7 @@ function HomeRoute() {
 function LoginWrapper() {
   const { user } = useContext(AuthContext);
   if (user) {
-    return <Navigate to="/leads" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
   return (
     <Login />

@@ -31,14 +31,17 @@ function logActivity(text) {
 // Authentication Endpoint
 app.post("/api/auth/login", (req, res) => {
   const { email, password } = req.body;
-  if (email === "admin@leadflow.com" && password === "admin123") {
-    logActivity("Admin logged in successfully");
+  const users = db.getUsers ? db.getUsers() : [];
+  const foundUser = users.find((u) => u.email === email && u.password === password);
+
+  if (foundUser) {
+    logActivity(`${foundUser.name} logged in successfully`);
     return res.json({
       success: true,
       user: {
-        name: "Admin User",
-        email: "admin@leadflow.com",
-        role: "admin",
+        name: foundUser.name,
+        email: foundUser.email,
+        role: foundUser.role,
         token: "mock-jwt-token"
       }
     });
@@ -281,6 +284,20 @@ app.delete("/api/leads/:id", (req, res) => {
   res.json({ message: "Lead deleted successfully", id: req.params.id });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+const path = require("path");
+
+// Serve static assets in production
+if (process.env.NODE_ENV === "production") {
+  app.use(express.static(path.join(__dirname, "../client/build")));
+  app.get("*", (req, res) => {
+    res.sendFile(path.resolve(__dirname, "../client", "build", "index.html"));
+  });
+}
+
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+}
+
+module.exports = app;

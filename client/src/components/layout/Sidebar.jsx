@@ -23,7 +23,7 @@ function Sidebar({ onLogout }) {
       <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
         <li>
           <NavLink
-            to="/"
+            to="/dashboard"
             end
             className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
             style={({ isActive }) => ({

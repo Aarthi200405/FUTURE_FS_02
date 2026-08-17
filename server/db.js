@@ -2,6 +2,28 @@ const fs = require("fs");
 const path = require("path");
 
 const DATA_FILE = path.join(__dirname, "leads.json");
+const USERS_FILE = path.join(__dirname, "users.json");
+
+const initialUsers = [
+  {
+    email: "admin@leadflow.com",
+    password: "admin123",
+    name: "Admin User",
+    role: "admin"
+  },
+  {
+    email: "sales@leadflow.com",
+    password: "sales123",
+    name: "Sales Representative",
+    role: "sales"
+  },
+  {
+    email: "manager@leadflow.com",
+    password: "manager123",
+    name: "Sales Manager",
+    role: "manager"
+  }
+];
 
 const initialLeads = [
   {
@@ -265,7 +287,22 @@ function writeData(data) {
   }
 }
 
+function readUsers() {
+  try {
+    if (!fs.existsSync(USERS_FILE)) {
+      fs.writeFileSync(USERS_FILE, JSON.stringify(initialUsers, null, 2), "utf8");
+      return initialUsers;
+    }
+    const raw = fs.readFileSync(USERS_FILE, "utf8");
+    return JSON.parse(raw);
+  } catch (error) {
+    console.error("Error reading JSON file db (users):", error);
+    return initialUsers;
+  }
+}
+
 module.exports = {
   getLeads: () => readData(),
-  saveLeads: (leads) => writeData(leads)
+  saveLeads: (leads) => writeData(leads),
+  getUsers: () => readUsers()
 };

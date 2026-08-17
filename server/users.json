@@ -1,0 +1,20 @@
+[
+  {
+    "email": "admin@leadflow.com",
+    "password": "admin123",
+    "name": "Admin User",
+    "role": "admin"
+  },
+  {
+    "email": "sales@leadflow.com",
+    "password": "sales123",
+    "name": "Sales Representative",
+    "role": "sales"
+  },
+  {
+    "email": "manager@leadflow.com",
+    "password": "manager123",
+    "name": "Sales Manager",
+    "role": "manager"
+  }
+]

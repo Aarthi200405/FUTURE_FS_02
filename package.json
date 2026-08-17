@@ -9,6 +9,9 @@
     "client": "npm start --prefix client",
     "start": "npx concurrently \"npm run server\" \"npm run client\""
   },
+  "devDependencies": {
+    "concurrently": "^8.2.1"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC"

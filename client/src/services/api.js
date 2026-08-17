@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = process.env.REACT_APP_API_URL || "/api";
 
 const api = axios.create({
   baseURL: API_URL,
@@ -8,6 +8,18 @@ const api = axios.create({
     "Content-Type": "application/json"
   }
 });
+
+// Intercept network/server errors and provide helpful advice
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (!error.response) {
+      // Network/connection error
+      return Promise.reject(new Error("Network Error: Cannot connect to the backend server. Please verify that your backend server is running on port 5000 (e.g. by running 'npm run start' or 'npm run server' in the root directory)."));
+    }
+    return Promise.reject(error);
+  }
+);
 
 export const loginUser = async (email, password) => {
   const response = await api.post("/auth/login", { email, password });

@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Doughnut, Bar, Pie, Line } from "react-chartjs-2";
+import { FaCube, FaChartBar, FaLayerGroup } from "react-icons/fa";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -12,6 +13,7 @@ import {
   Tooltip,
   Legend
 } from "chart.js";
+import ThreeDDataBars from "../components/ThreeDDataBars";
 
 ChartJS.register(
   CategoryScale,
@@ -383,37 +385,191 @@ function Reports({ leads = [] }) {
     }
   };
 
+  const [reveal, setReveal] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setReveal(true), 80);
+    return () => clearTimeout(t);
+  }, []);
+
+  const threeDMonthly = monthlyData.data.map((d, i) => {
+    const max = Math.max(...monthlyData.data, 1);
+    return Math.min(100, Math.round((d / max) * 85 + 15));
+  });
+
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "20px", flexWrap: "wrap" }}>
-        <div>
-          <h1 style={{ fontSize: "28px", fontWeight: "700", color: "var(--text-main)", margin: 0 }}>Reports</h1>
-          <p style={{ color: "var(--text-muted)", margin: "6px 0 0" }}>Performance overview, funnel insights, and revenue trends</p>
+      <div style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "flex-end",
+        gap: "20px",
+        flexWrap: "wrap",
+        opacity: reveal ? 1 : 0,
+        transform: reveal ? "translateY(0)" : "translateY(10px)",
+        transition: "all 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+          <div style={{
+            width: "48px",
+            height: "48px",
+            borderRadius: "14px",
+            background: "linear-gradient(135deg, rgba(34, 211, 238, 0.22) 0%, rgba(167, 139, 250, 0.18) 100%)",
+            border: "1px solid rgba(34, 211, 238, 0.3)",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 0 30px rgba(34, 211, 238, 0.12)",
+          }}>
+            <FaCube style={{ color: "#22d3ee", fontSize: "22px" }} />
+          </div>
+          <div>
+            <h1 style={{ fontSize: "28px", fontWeight: "800", margin: 0, background: "linear-gradient(135deg, #f8fafc 0%, #94a3b8 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Analytics & Reports</h1>
+            <p style={{ color: "var(--text-muted)", margin: "4px 0 0", fontSize: "13px" }}>3D performance overview, funnel insights, and revenue trends</p>
+          </div>
         </div>
 
-        <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-          {[
-            { key: "today", label: "Today" },
-            { key: "7", label: "Last 7 Days" },
-            { key: "30", label: "Last 30 Days" },
-            { key: "month", label: "This Month" }
-          ].map((item) => (
-            <button
-              key={item.key}
-              onClick={() => setDateRange(item.key)}
-              style={{
-                border: dateRange === item.key ? "1px solid rgba(56, 189, 248, 0.6)" : "1px solid rgba(148, 163, 184, 0.2)",
-                background: dateRange === item.key ? "rgba(34, 211, 238, 0.12)" : "rgba(15, 23, 42, 0.75)",
-                color: "var(--text-main)",
-                borderRadius: "999px",
-                padding: "8px 14px",
-                fontWeight: 600,
-                cursor: "pointer"
-              }}
-            >
-              {item.label}
-            </button>
-          ))}
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <div style={{
+            padding: "8px 14px",
+            background: "var(--bg-panel)",
+            border: "1px solid var(--border-light)",
+            borderRadius: "12px",
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            backdropFilter: "var(--glass-blur)",
+          }}>
+            <FaChartBar style={{ color: "var(--accent-cyan)", fontSize: "13px" }} />
+            <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "600" }}>Conversion</span>
+            <span style={{ fontSize: "16px", color: "#34d399", fontWeight: "800" }}>{conversionRate.toFixed(1)}%</span>
+          </div>
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            {[
+              { key: "today", label: "Today" },
+              { key: "7", label: "Last 7 Days" },
+              { key: "30", label: "Last 30 Days" },
+              { key: "month", label: "This Month" }
+            ].map((item) => (
+              <button
+                key={item.key}
+                onClick={() => setDateRange(item.key)}
+                style={{
+                  border: dateRange === item.key ? "1px solid rgba(34, 211, 238, 0.6)" : "1px solid rgba(148, 163, 184, 0.2)",
+                  background: dateRange === item.key ? "linear-gradient(135deg, rgba(34, 211, 238, 0.18) 0%, rgba(96, 165, 250, 0.12) 100%)" : "rgba(15, 23, 42, 0.75)",
+                  color: dateRange === item.key ? "#22d3ee" : "var(--text-main)",
+                  borderRadius: "999px",
+                  padding: "8px 14px",
+                  fontWeight: 700,
+                  fontSize: "12px",
+                  cursor: "pointer",
+                  transition: "all 0.2s ease",
+                  boxShadow: dateRange === item.key ? "0 0 20px rgba(34, 211, 238, 0.12)" : "none",
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div style={{
+        background: "var(--bg-panel)",
+        border: "1px solid var(--border-light)",
+        borderRadius: "18px",
+        padding: "24px 24px 20px",
+        backdropFilter: "var(--glass-blur)",
+        boxShadow: "0 18px 50px rgba(15, 23, 42, 0.25)",
+        position: "relative",
+        overflow: "hidden",
+        opacity: reveal ? 1 : 0,
+        transform: reveal ? "translateY(0)" : "translateY(14px)",
+        transition: "all 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.06s",
+      }}>
+        <div style={{
+          position: "absolute",
+          top: "-30%",
+          right: "-10%",
+          width: "400px",
+          height: "400px",
+          background: "radial-gradient(circle, rgba(34, 211, 238, 0.12) 0%, transparent 70%)",
+          filter: "blur(30px)",
+          pointerEvents: "none",
+        }} />
+        <div style={{
+          position: "absolute",
+          bottom: "-20%",
+          left: "-5%",
+          width: "300px",
+          height: "300px",
+          background: "radial-gradient(circle, rgba(167, 139, 250, 0.1) 0%, transparent 70%)",
+          filter: "blur(30px)",
+          pointerEvents: "none",
+        }} />
+        <div style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-start",
+          flexWrap: "wrap",
+          gap: "16px",
+          marginBottom: "18px",
+          position: "relative",
+          zIndex: 1,
+        }}>
+          <div>
+            <div style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              padding: "6px 12px",
+              background: "rgba(34, 211, 238, 0.1)",
+              border: "1px solid rgba(34, 211, 238, 0.25)",
+              borderRadius: "999px",
+              marginBottom: "10px",
+            }}>
+              <FaLayerGroup style={{ color: "#22d3ee", fontSize: "12px" }} />
+              <span style={{ fontSize: "11px", fontWeight: "700", color: "#22d3ee", letterSpacing: "0.1em", textTransform: "uppercase" }}>3D Lead Acquisition</span>
+            </div>
+            <h3 style={{ margin: 0, color: "var(--text-main)", fontSize: "18px", fontWeight: "800", letterSpacing: "-0.01em" }}>
+              Monthly Lead Growth Visualizer
+            </h3>
+            <p style={{ color: "var(--text-muted)", margin: "6px 0 0", fontSize: "13px" }}>
+              Interactive 3D bars — hover anywhere to rotate perspective
+            </p>
+          </div>
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            gap: "10px",
+            minWidth: "320px",
+          }}>
+            {[
+              { label: "Peak Month", value: monthlyData.labels[monthlyData.data.indexOf(Math.max(...monthlyData.data))] || "—", color: "#22d3ee" },
+              { label: "Total Leads", value: totalLeads, color: "#a78bfa" },
+              { label: "Avg / Mo", value: monthlyData.data.length ? Math.round(monthlyData.data.reduce((a,b)=>a+b,0)/monthlyData.data.length) : 0, color: "#34d399" },
+            ].map((s) => (
+              <div key={s.label} style={{
+                background: "rgba(15, 23, 42, 0.55)",
+                border: "1px solid rgba(148, 163, 184, 0.12)",
+                borderRadius: "11px",
+                padding: "10px 12px",
+              }}>
+                <div style={{ fontSize: "10px", color: "#64748b", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.06em" }}>{s.label}</div>
+                <div style={{ fontSize: "18px", fontWeight: "800", color: s.color, marginTop: "2px" }}>{s.value}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div style={{
+          minHeight: "340px",
+          borderRadius: "14px",
+          overflow: "hidden",
+          background: "rgba(15, 23, 42, 0.4)",
+          border: "1px solid rgba(34, 211, 238, 0.08)",
+          position: "relative",
+          zIndex: 1,
+        }}>
+          <ThreeDDataBars data={threeDMonthly} labels={monthlyData.labels} />
         </div>
       </div>
 
