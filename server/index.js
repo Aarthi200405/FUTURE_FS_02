@@ -8,6 +8,14 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
+// Vercel Serverless Functions can sometimes strip the /api prefix from req.url
+app.use((req, res, next) => {
+  if (!req.url.startsWith("/api") && req.url !== "/") {
+    req.url = "/api" + req.url;
+  }
+  next();
+});
+
 // In-memory activities list (starts with some seed activities)
 let activities = [
   { id: "1", text: "Admin logged into the system", time: new Date(Date.now() - 5 * 60 * 1000).toISOString() },
