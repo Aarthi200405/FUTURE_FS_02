@@ -33,7 +33,7 @@ function Login() {
       await login(email, password);
       navigate("/dashboard");
     } catch (err) {
-      setError(err.message);
+      setError(typeof err.message === 'string' ? err.message : JSON.stringify(err.message));
     } finally {
       setIsLoading(false);
     }
@@ -47,7 +47,7 @@ function Login() {
       await login("admin@leadflow.com", "admin123");
       navigate("/dashboard");
     } catch (err) {
-      setError(err.message);
+      setError(typeof err.message === 'string' ? err.message : JSON.stringify(err.message));
       setIsLoading(false);
     }
   };
@@ -390,52 +390,7 @@ function Login() {
             </button>
           </form>
 
-          <div style={{
-            marginTop: "24px",
-            padding: "14px 16px",
-            background: "linear-gradient(135deg, rgba(168, 85, 247, 0.06) 0%, rgba(236, 72, 153, 0.04) 100%)",
-            border: "1px solid rgba(168, 85, 247, 0.15)",
-            borderRadius: "12px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "12px",
-          }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-              <span style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.08em" }}>Demo credentials</span>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "12px", color: "#cbd5e1", fontWeight: "500" }}>
-                <span>admin@leadflow.com</span>
-                <span style={{ color: "#475569" }}>/</span>
-                <span>admin123</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={handleQuickStart}
-              style={{
-                padding: "6px 12px",
-                fontSize: "11px",
-                fontWeight: "800",
-                background: "rgba(168, 85, 247, 0.15)",
-                border: "1px solid rgba(168, 85, 247, 0.3)",
-                color: "#a855f7",
-                borderRadius: "999px",
-                cursor: "pointer",
-                transition: "all 0.2s",
-                whiteSpace: "nowrap",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(168, 85, 247, 0.25)";
-                e.currentTarget.style.transform = "translateY(-1px)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "rgba(168, 85, 247, 0.15)";
-                e.currentTarget.style.transform = "translateY(0)";
-              }}
-            >
-              Autofill & Go →
-            </button>
-          </div>
+
         </div>
       </div>
 
