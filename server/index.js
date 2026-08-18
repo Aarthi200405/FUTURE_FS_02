@@ -5,7 +5,10 @@ const db = require("./db");
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+app.use(cors({
+  origin: "https://your-crm.vercel.app",
+  credentials: true
+}));
 app.use(express.json());
 
 // Vercel Serverless Functions can sometimes strip the /api prefix from req.url
@@ -290,6 +293,11 @@ app.delete("/api/leads/:id", (req, res) => {
     logActivity(`Lead '${leadToDelete.fullName}' was deleted`);
   }
   res.json({ message: "Lead deleted successfully", id: req.params.id });
+});
+
+// API 404 handler for unmatched routes
+app.all("/api/*", (req, res) => {
+  res.status(404).json({ error: `Cannot ${req.method} ${req.originalUrl || req.url}` });
 });
 
 const path = require("path");

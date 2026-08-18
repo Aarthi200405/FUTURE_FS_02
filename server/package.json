@@ -12,6 +12,7 @@
   "description": "",
   "dependencies": {
     "cors": "^2.8.6",
+    "crm-monorepo": "file:..",
     "express": "^5.2.1"
   }
 }
