@@ -9,17 +9,7 @@ const api = axios.create({
   }
 });
 
-// Intercept network/server errors and provide helpful advice
-api.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (!error.response) {
-      // Network/connection error
-      return Promise.reject(new Error("Network Error: Cannot connect to the backend server. Please verify that your backend server is running on port 5000 (e.g. by running 'npm run start' or 'npm run server' in the root directory)."));
-    }
-    return Promise.reject(error);
-  }
-);
+// No custom interceptor for now to debug the true error
 
 export const loginUser = async (email, password) => {
   const response = await api.post("/auth/login", { email, password });
