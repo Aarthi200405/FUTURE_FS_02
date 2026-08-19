@@ -1,13 +1,11 @@
-import { useContext, useState } from "react";
-import { FaBell, FaUserCircle, FaSearch, FaMoon, FaSun } from "react-icons/fa";
-import { AuthContext } from "../../context/AuthContext";
+import { useState } from "react";
+import { FaBell, FaSearch, FaMoon, FaSun } from "react-icons/fa";
 import { useTheme } from "../../context/ThemeContext";
 import "../../styles/Navbar.css";
 import TodaysUpdateModal from "../TodaysUpdateModal";
 import { FaStar } from "react-icons/fa";
 
 function Navbar({ searchQuery, setSearchQuery }) {
-  const { user } = useContext(AuthContext);
   const { theme, toggleTheme } = useTheme();
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
 
@@ -122,19 +120,6 @@ function Navbar({ searchQuery, setSearchQuery }) {
             }}></span>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", borderLeft: "1px solid var(--border-light)", paddingLeft: "20px" }}>
-            <FaUserCircle className="icon" style={{ fontSize: "24px", color: "#2563eb" }} />
-            <span style={{
-              fontSize: "14px",
-              fontWeight: "600",
-              color: "var(--text-main)",
-              background: "transparent",
-              padding: 0,
-              border: "none"
-            }}>
-              {user?.name || "Admin"}
-            </span>
-          </div>
         </div>
       </div>
       
