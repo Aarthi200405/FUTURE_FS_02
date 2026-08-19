@@ -35,3 +35,4 @@ The application will be available at `http://localhost:3000`.
 ## Deployment
 This project is configured to be deployed on Vercel seamlessly using the included `vercel.json` and serverless functions configuration.
 "# FUTURE_FS_02" 
+"# FUTURE_FS_02" 
