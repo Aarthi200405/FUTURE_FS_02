@@ -10,6 +10,7 @@ import EditLead from "./pages/EditLead";
 import LeadDetails from "./pages/LeadDetails";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
+import LandingPage from "./pages/LandingPage";
 import NotFound from "./pages/NotFound";
 import { getLeads } from "./services/api";
 import "./App.css";
@@ -40,7 +41,6 @@ function AppLayout() {
         <main className="dashboard-content" style={{ flex: 1, padding: "30px" }}>
           <Routes>
             <Route path="/dashboard" element={<Dashboard leads={leads} refreshLeads={fetchLeads} />} />
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="/leads" element={<Leads leads={leads} searchQuery={searchQuery} refreshLeads={fetchLeads} />} />
             <Route path="/leads/add" element={<AddLead onSuccess={fetchLeads} />} />
             <Route path="/leads/edit/:id" element={<EditLead onSuccess={fetchLeads} />} />
@@ -60,6 +60,7 @@ function App() {
     <AuthProvider>
       <Router>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
           <Route path="/*" element={<AppLayout />} />
         </Routes>
       </Router>

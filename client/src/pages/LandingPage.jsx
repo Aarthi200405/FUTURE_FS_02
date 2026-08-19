@@ -78,7 +78,7 @@ function LandingPage() {
         currentProgress = 100;
         clearInterval(interval);
         setTimeout(() => {
-          navigate("/login");
+          navigate("/dashboard");
         }, 350);
       }
       
@@ -223,7 +223,7 @@ function LandingPage() {
       <header className="landing-header" style={{ position: "relative", top: "0", left: "0", right: "0", margin: "0 auto", padding: "26px 7vw" }}>
         <div className="brand-mark">
           <FaRocket />
-          <span>LeadFlow</span>
+          <span>Mini CRM</span>
           <div style={{
             display: "inline-flex",
             alignItems: "center",
@@ -241,7 +241,7 @@ function LandingPage() {
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <button className="landing-login-btn" onClick={handleStartTransition} style={{ padding: "10px 18px", fontSize: "13px" }}>
-            Login
+            Open Dashboard
           </button>
           <button className="primary-action" onClick={handleStartTransition} style={{ minHeight: "42px", padding: "0 20px", fontSize: "13px" }}>
             Book Demo <FaArrowRight style={{ fontSize: "11px" }} />
