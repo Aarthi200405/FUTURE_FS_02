@@ -26,7 +26,7 @@ function Navbar({ searchQuery, setSearchQuery }) {
           fontWeight: "800",
           fontSize: "20px"
         }}>
-          LeadFlow CRM
+          Mini CRM
         </h2>
       </div>
 

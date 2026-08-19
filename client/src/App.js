@@ -10,16 +10,13 @@ import EditLead from "./pages/EditLead";
 import LeadDetails from "./pages/LeadDetails";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
-import Login from "./pages/Login";
-import LandingPage from "./pages/LandingPage";
 import NotFound from "./pages/NotFound";
-import ThreeDBackground from "./components/ThreeDBackground";
 import { getLeads } from "./services/api";
 import "./App.css";
 
 // Layout wrapper to group authenticated pages
 function AppLayout() {
-  const { user, logout } = useContext(AuthContext);
+  const { logout } = useContext(AuthContext);
   const [leads, setLeads] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -35,10 +32,6 @@ function AppLayout() {
   useEffect(() => {
     fetchLeads();
   }, []);
-
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
 
   return (
     <div className="app-wrapper" style={{ color: "var(--text-main)", minHeight: "100vh" }}>
@@ -67,35 +60,11 @@ function App() {
   return (
     <AuthProvider>
       <Router>
-        <ThreeDBackground />
         <Routes>
-          <Route path="/" element={<HomeRoute />} />
-          <Route path="/login" element={<LoginWrapper />} />
           <Route path="/*" element={<AppLayout />} />
         </Routes>
       </Router>
     </AuthProvider>
-  );
-}
-
-function HomeRoute() {
-  const { user } = useContext(AuthContext);
-
-  if (user) {
-    return <Navigate to="/dashboard" replace />;
-  }
-
-  return <LandingPage />;
-}
-
-// Simple wrapper to check authentication for login screen
-function LoginWrapper() {
-  const { user } = useContext(AuthContext);
-  if (user) {
-    return <Navigate to="/dashboard" replace />;
-  }
-  return (
-    <Login />
   );
 }
 

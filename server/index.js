@@ -296,7 +296,7 @@ app.delete("/api/leads/:id", (req, res) => {
 });
 
 // API 404 handler for unmatched routes
-app.all("/api/*", (req, res) => {
+app.use("/api", (req, res) => {
   res.status(404).json({ error: `Cannot ${req.method} ${req.originalUrl || req.url}` });
 });
 

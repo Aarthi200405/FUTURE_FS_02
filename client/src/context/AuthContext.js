@@ -4,19 +4,16 @@ import { loginUser } from "../services/api";
 export const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState({
+    name: "Admin User",
+    email: "admin@leadflow.com",
+    role: "admin",
+    token: "mock-jwt-token"
+  });
+  const [loading] = useState(false);
 
   useEffect(() => {
-    const savedUser = localStorage.getItem("crm_user");
-    if (savedUser) {
-      try {
-        setUser(JSON.parse(savedUser));
-      } catch (e) {
-        localStorage.removeItem("crm_user");
-      }
-    }
-    setLoading(false);
+    // Authentication bypassed. User is always logged in.
   }, []);
 
   const login = async (email, password) => {
