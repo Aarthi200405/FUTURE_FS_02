@@ -19,7 +19,9 @@
     font-weight: 700;
     background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-indigo) 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
     letter-spacing: 0.5px;
 }
 
