@@ -11,11 +11,6 @@ const api = axios.create({
 
 // No custom interceptor for now to debug the true error
 
-export const loginUser = async (email, password) => {
-  const response = await api.post("/auth/login", { email, password });
-  return response.data;
-};
-
 export const getLeads = async () => {
   const response = await api.get("/leads");
   return response.data;

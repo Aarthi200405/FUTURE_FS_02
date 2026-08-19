@@ -1,6 +1,4 @@
 import { createContext, useState, useEffect } from "react";
-import { loginUser } from "../services/api";
-
 export const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
@@ -16,27 +14,6 @@ export function AuthProvider({ children }) {
     // Authentication bypassed. User is always logged in.
   }, []);
 
-  const login = async (email, password) => {
-    try {
-      const data = await loginUser(email, password);
-      if (data.success && data.user) {
-        setUser(data.user);
-        localStorage.setItem("crm_user", JSON.stringify(data.user));
-        return true;
-      }
-      throw new Error("Invalid response from server");
-    } catch (err) {
-      console.error("Login failure:", err);
-      const errMsg = err.response?.data?.error || err.message || "Login failed";
-      throw new Error(errMsg);
-    }
-  };
-
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem("crm_user");
-  };
-
   const updateProfile = (name, email) => {
     if (user) {
       const updatedUser = { ...user, name, email };
@@ -46,7 +23,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, updateProfile, isAuthenticated: !!user, loading }}>
+    <AuthContext.Provider value={{ user, updateProfile, isAuthenticated: !!user, loading }}>
       {children}
     </AuthContext.Provider>
   );

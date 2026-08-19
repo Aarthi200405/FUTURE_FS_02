@@ -39,27 +39,6 @@ function logActivity(text) {
   }
 }
 
-// Authentication Endpoint
-app.post("/api/auth/login", (req, res) => {
-  const { email, password } = req.body;
-  const users = db.getUsers ? db.getUsers() : [];
-  const foundUser = users.find((u) => u.email === email && u.password === password);
-
-  if (foundUser) {
-    logActivity(`${foundUser.name} logged in successfully`);
-    return res.json({
-      success: true,
-      user: {
-        name: foundUser.name,
-        email: foundUser.email,
-        role: foundUser.role,
-        token: "mock-jwt-token"
-      }
-    });
-  }
-  return res.status(401).json({ error: "Invalid email or password" });
-});
-
 // Get all activities
 app.get("/api/activities", (req, res) => {
   res.json(activities);

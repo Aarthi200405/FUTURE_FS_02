@@ -16,7 +16,6 @@ import "./App.css";
 
 // Layout wrapper to group authenticated pages
 function AppLayout() {
-  const { logout } = useContext(AuthContext);
   const [leads, setLeads] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -37,7 +36,7 @@ function AppLayout() {
     <div className="app-wrapper" style={{ color: "var(--text-main)", minHeight: "100vh" }}>
       <Navbar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
       <div className="dashboard-container" style={{ display: "flex", minHeight: "calc(100vh - 70px)" }}>
-        <Sidebar onLogout={logout} />
+        <Sidebar />
         <main className="dashboard-content" style={{ flex: 1, padding: "30px" }}>
           <Routes>
             <Route path="/dashboard" element={<Dashboard leads={leads} refreshLeads={fetchLeads} />} />

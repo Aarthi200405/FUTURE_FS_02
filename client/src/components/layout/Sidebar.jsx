@@ -4,12 +4,11 @@ import {
   FaUserPlus,
   FaUsers,
   FaChartBar,
-  FaCog,
-  FaSignOutAlt
+  FaCog
 } from "react-icons/fa";
 import "../../styles/Sidebar.css";
 
-function Sidebar({ onLogout }) {
+function Sidebar() {
   return (
     <aside className="sidebar" style={{
       width: "250px",
@@ -138,29 +137,6 @@ function Sidebar({ onLogout }) {
           </NavLink>
         </li>
       </ul>
-
-      <div style={{ padding: "0 24px" }}>
-        <button
-          onClick={onLogout}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "14px",
-            width: "100%",
-            background: "transparent",
-            border: "none",
-            color: "#ef4444",
-            cursor: "pointer",
-            padding: "12px 0",
-            fontSize: "14px",
-            fontWeight: "600",
-            transition: "opacity 0.2s"
-          }}
-        >
-          <FaSignOutAlt />
-          <span>Logout</span>
-        </button>
-      </div>
     </aside>
   );
 }
