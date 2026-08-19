@@ -1,7 +1,7 @@
 import axios from "axios";
 
-// Use REACT_APP_API_URL environment variable since this is a Create React App
-const API_URL = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === 'production' ? '/api' : 'http://localhost:5000/api');
+// Enforce /api in production to bypass any incorrect Vercel environment variables
+const API_URL = process.env.NODE_ENV === 'production' ? '/api' : 'http://localhost:5000/api';
 const api = axios.create({
   baseURL: API_URL,
   headers: {
